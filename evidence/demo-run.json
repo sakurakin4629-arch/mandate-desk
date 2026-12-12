@@ -1,0 +1,138 @@
+{
+  "ranAt": "2026-12-12T02:57:19.067Z",
+  "settleMode": "local",
+  "agent": "0x08a233F33d78f88CA912Fcf65e247EAdbDb72261",
+  "mandate": {
+    "id": "mandate-1",
+    "owner": "owner@example.com",
+    "budgetCap": "$5.00",
+    "autoApproveLimit": "$0.50",
+    "spent": "$2.25",
+    "remaining": "$2.75",
+    "allowlist": [
+      {
+        "name": "Mandate Desk Research",
+        "payTo": "0xbd8f40d81768272e7e08d0da73d9eccfa4ae0903"
+      }
+    ],
+    "expiresAt": "2026-12-13T02:57:18.318Z"
+  },
+  "purchases": [
+    {
+      "url": "http://127.0.0.1:42091/research/AAPL?tier=basic",
+      "amountMicro": "250000",
+      "settlement": {
+        "mode": "local-simulated",
+        "network": "eip155:84532",
+        "note": "signature verified locally; no on-chain settlement in demo mode",
+        "payer": "0x08a233F33d78f88CA912Fcf65e247EAdbDb72261",
+        "nonce": "0x2af78b26973c15bdcaaefa833cdfcf27e511a479158680f0e305003a9d5fcee1"
+      },
+      "symbol": "AAPL",
+      "tier": "basic"
+    },
+    {
+      "url": "http://127.0.0.1:42091/research/AAPL?tier=premium",
+      "amountMicro": "2000000",
+      "settlement": {
+        "mode": "local-simulated",
+        "network": "eip155:84532",
+        "note": "signature verified locally; no on-chain settlement in demo mode",
+        "payer": "0x08a233F33d78f88CA912Fcf65e247EAdbDb72261",
+        "nonce": "0xaa76b8cc29430bce986aaf8c4a63fb4de8e4949e94636ef41f6a19020c828028"
+      },
+      "symbol": "AAPL",
+      "tier": "premium"
+    }
+  ],
+  "approvalQueue": [
+    {
+      "id": "approval-1",
+      "url": "http://127.0.0.1:42091/research/AAPL?tier=premium",
+      "amountMicro": "2000000",
+      "state": "approved"
+    }
+  ],
+  "audit": {
+    "entries": [
+      {
+        "seq": 1,
+        "mandateId": "mandate-1",
+        "event": "mandate-created",
+        "detail": "{\"id\":\"mandate-1\",\"owner\":\"owner@example.com\",\"budgetCap\":\"$5.00\",\"autoApproveLimit\":\"$0.50\",\"spent\":\"$0.00\",\"remaining\":\"$5.00\",\"allowlist\":[{\"name\":\"Mandate Desk Research\",\"payTo\":\"0xbd8f40d81768272e7e08d0da73d9eccfa4ae0903\"}],\"expiresAt\":\"2026-12-13T02:57:18.318Z\"}",
+        "at": "2026-12-12T02:57:18.319Z",
+        "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "cd201a0cd2a1e173c39acf19288cc4bf06d58f9162868227f4bf4edbd08dbb28"
+      },
+      {
+        "seq": 2,
+        "mandateId": "mandate-1",
+        "event": "gate",
+        "detail": "{\"url\":\"http://127.0.0.1:42091/research/AAPL?tier=basic\",\"amount\":\"$0.25\",\"payTo\":\"0xBD8F40d81768272e7E08D0Da73D9EcCfa4aE0903\",\"decision\":\"ALLOW\",\"reasons\":[\"within mandate: allowlisted provider \\\"Mandate Desk Research\\\", $0.25 <= auto-approve limit $0.50, budget remaining after purchase $4.75\"]}",
+        "at": "2026-12-12T02:57:18.355Z",
+        "prevHash": "cd201a0cd2a1e173c39acf19288cc4bf06d58f9162868227f4bf4edbd08dbb28",
+        "hash": "1ba45e6bf32ac771e4e15a212f8e5a01a07683effbf01d65a0525d88fc8a0117"
+      },
+      {
+        "seq": 3,
+        "mandateId": "mandate-1",
+        "event": "settled",
+        "detail": "{\"url\":\"http://127.0.0.1:42091/research/AAPL?tier=basic\",\"amount\":\"$0.25\",\"settlementMode\":\"local-simulated\",\"txHash\":null,\"nonce\":\"0x2af78b26973c15bdcaaefa833cdfcf27e511a479158680f0e305003a9d5fcee1\",\"budgetRemaining\":\"$4.75\"}",
+        "at": "2026-12-12T02:57:18.922Z",
+        "prevHash": "1ba45e6bf32ac771e4e15a212f8e5a01a07683effbf01d65a0525d88fc8a0117",
+        "hash": "0318abf611b2c9c30acbaeeef84732f7f6eaddf19bc494dc6f51d7e5aa2b86f1"
+      },
+      {
+        "seq": 4,
+        "mandateId": "mandate-1",
+        "event": "gate",
+        "detail": "{\"url\":\"http://127.0.0.1:42091/research/AAPL?tier=premium\",\"amount\":\"$2.00\",\"payTo\":\"0xBD8F40d81768272e7E08D0Da73D9EcCfa4aE0903\",\"decision\":\"NEEDS_APPROVAL\",\"reasons\":[\"amount $2.00 exceeds auto-approve limit $0.50\"]}",
+        "at": "2026-12-12T02:57:18.924Z",
+        "prevHash": "0318abf611b2c9c30acbaeeef84732f7f6eaddf19bc494dc6f51d7e5aa2b86f1",
+        "hash": "59caea6031d6746e38bd46b13d7670520c437871e22b20bc3524d2b817e05e98"
+      },
+      {
+        "seq": 5,
+        "mandateId": "mandate-1",
+        "event": "escalated",
+        "detail": "{\"approvalId\":\"approval-1\",\"url\":\"http://127.0.0.1:42091/research/AAPL?tier=premium\",\"amount\":\"$2.00\",\"reasons\":[\"amount $2.00 exceeds auto-approve limit $0.50\"]}",
+        "at": "2026-12-12T02:57:18.925Z",
+        "prevHash": "59caea6031d6746e38bd46b13d7670520c437871e22b20bc3524d2b817e05e98",
+        "hash": "d602e2a8144c32f9dd5e03916c8e2eb137b903c9e734c0f9e4f9fe642912cc79"
+      },
+      {
+        "seq": 6,
+        "mandateId": "mandate-1",
+        "event": "approved",
+        "detail": "{\"approvalId\":\"approval-1\",\"amount\":\"$2.00\",\"by\":\"owner@example.com\"}",
+        "at": "2026-12-12T02:57:18.925Z",
+        "prevHash": "d602e2a8144c32f9dd5e03916c8e2eb137b903c9e734c0f9e4f9fe642912cc79",
+        "hash": "630b1718a9e69b3c889485511ca2c5280068593afcf33c04beed453784a44043"
+      },
+      {
+        "seq": 7,
+        "mandateId": "mandate-1",
+        "event": "settled",
+        "detail": "{\"url\":\"http://127.0.0.1:42091/research/AAPL?tier=premium\",\"amount\":\"$2.00\",\"settlementMode\":\"local-simulated\",\"txHash\":null,\"nonce\":\"0xaa76b8cc29430bce986aaf8c4a63fb4de8e4949e94636ef41f6a19020c828028\",\"budgetRemaining\":\"$2.75\"}",
+        "at": "2026-12-12T02:57:19.062Z",
+        "prevHash": "630b1718a9e69b3c889485511ca2c5280068593afcf33c04beed453784a44043",
+        "hash": "66215d934315afe729b25d905f878fb057bbde408c740c513bf0032f1ba67497"
+      },
+      {
+        "seq": 8,
+        "mandateId": "mandate-1",
+        "event": "gate",
+        "detail": "{\"url\":\"http://127.0.0.1:34341/research/AAPL?tier=basic\",\"amount\":\"$0.25\",\"payTo\":\"0x76C360c0010Fc90cA3B6A2827Af225eb3fEb72C1\",\"decision\":\"DENY\",\"reasons\":[\"payee 0x76C360c0010Fc90cA3B6A2827Af225eb3fEb72C1 is not on the mandate allowlist\"]}",
+        "at": "2026-12-12T02:57:19.065Z",
+        "prevHash": "66215d934315afe729b25d905f878fb057bbde408c740c513bf0032f1ba67497",
+        "hash": "98a0e9dc5f25f8e696473e51b305009abf30817faeef8983cb4abbebec1ed76a"
+      }
+    ],
+    "head": "98a0e9dc5f25f8e696473e51b305009abf30817faeef8983cb4abbebec1ed76a"
+  },
+  "auditVerification": {
+    "ok": true,
+    "checked": 8,
+    "head": "98a0e9dc5f25f8e696473e51b305009abf30817faeef8983cb4abbebec1ed76a"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "mandate-desk",
+  "version": "0.1.0",
+  "description": "Mandate Desk — a stock-research agent that spends under your mandate (x402 on Base)",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node src/demo.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "viem": "^2.58.13"
+  }
+}
